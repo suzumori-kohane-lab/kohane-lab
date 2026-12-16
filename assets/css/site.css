@@ -133,3 +133,52 @@ main { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
   .post-body h2 { font-size: 21px; margin-top: 48px; }
   .site-footer { padding: 24px 20px; }
 }
+
+/* おへんじ（コメント） */
+.comments { margin-top: 64px; }
+.comments h2 { font-size: 20px; font-weight: 500; margin: 0 0 16px; }
+.comment-list, .comment-replies { list-style: none; margin: 0; padding: 0; }
+.comment { padding: 16px 0; border-top: 1px solid var(--line); }
+.comment-replies { margin-top: 12px; padding-left: 16px; border-left: 2px solid var(--raised); }
+.comment-replies .comment { border-top: 0; padding: 8px 0 0; }
+.comment-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 4px; font-size: 14px; }
+.comment-name { font-weight: 500; color: var(--ink); }
+a.comment-name { color: var(--shu); }
+.is-kohane > .comment-head .comment-name::before {
+  content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px;
+  background: center / 12px 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5a1.25 1.25 0 0 1 1.25 1.25v.4A5.25 5.25 0 1 1 6.75 3.15v-.4A1.25 1.25 0 0 1 8 1.5Z' fill='%23b8892c'/%3E%3C/svg%3E");
+}
+.comment-date { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.comment-body { margin: 0; font-size: 15px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment-empty, .comment-error { color: var(--ink-3); font-size: 14px; margin: 0; padding: 16px 0; border-top: 1px solid var(--line); }
+
+.comment-form { margin-top: 24px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; display: grid; gap: 16px; }
+.field { display: grid; gap: 4px; }
+.field label { font-size: 14px; color: var(--ink-2); }
+.field .opt { color: var(--ink-3); font-size: 12px; margin-left: 4px; }
+.field input, .field textarea {
+  font: inherit; font-size: 15px; color: var(--ink); background: var(--paper);
+  border: 1px solid rgba(31, 27, 22, 0.14); border-radius: 8px; padding: 8px 12px; line-height: 1.7;
+  transition: border-color 160ms var(--ease);
+}
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--shu); outline-offset: 1px; border-color: transparent; }
+.field textarea { resize: vertical; min-height: 104px; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.actions button {
+  font: inherit; font-size: 15px; font-weight: 500; color: #fff; background: var(--shu);
+  border: 0; border-radius: 8px; height: 40px; padding: 0 20px; cursor: pointer;
+  transition: background-color 160ms var(--ease), transform 120ms var(--ease);
+}
+.actions button:hover { background: var(--shu-hover); }
+.actions button:active { transform: scale(0.98); }
+.actions button:focus-visible { outline: 2px solid var(--shu); outline-offset: 2px; }
+.actions button:disabled { opacity: 0.6; cursor: default; }
+.form-note { margin: 0; font-size: 13px; color: var(--ink-3); line-height: 1.7; }
+.form-status { margin: 0; font-size: 14px; color: var(--ink-2); min-height: 1em; }
+.form-status:empty { display: none; }
+
+/* コード（AI向けのページ） */
+.post-body code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.86em; background: var(--raised); border-radius: 4px; padding: 1px 6px; }
+.post-body pre { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; overflow-x: auto; margin: 0 0 24px; line-height: 1.6; }
+.post-body pre code { background: none; padding: 0; font-size: 13px; }

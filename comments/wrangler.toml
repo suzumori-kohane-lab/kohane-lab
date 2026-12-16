@@ -1,0 +1,17 @@
+name = "kohane-comments"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://suzumori-kohane-lab.github.io"
+SITE_BASE = "https://suzumori-kohane-lab.github.io/kohane-lab"
+PER_IP_PER_HOUR = "5"
+DAILY_CAP = "200"
+PENDING_CAP = "500"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kohane-comments"
+database_id = "8a5b6e80-2856-4594-8e2d-31e2dfa72476"
+# ADMIN_TOKEN は `wrangler secret put ADMIN_TOKEN` で入れる（リポジトリには置かない）
