@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sed -i 's/^future: false/future: true/' _config.yml
+      - run: "sed -i 's/^future: false/future: true/' _config.yml"
       - uses: actions/jekyll-build-pages@v1
       - run: |
           sudo ls -R _site | head -40
