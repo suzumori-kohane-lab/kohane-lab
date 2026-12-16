@@ -1,0 +1,29 @@
+<section class="comments" id="comments" aria-labelledby="comments-title"
+  data-api="{{ site.comments_api }}" data-post="{{ page.url | remove_first: site.baseurl }}">
+  <h2 id="comments-title">おへんじ</h2>
+  <ol class="comment-list" aria-live="polite"></ol>
+  <p class="comment-empty" hidden>まだおへんじはありません</p>
+  <p class="comment-error" hidden>おへんじを読みこめませんでした</p>
+
+  <form class="comment-form" novalidate>
+    <div class="field">
+      <label for="c-name">おなまえ</label>
+      <input id="c-name" name="name" maxlength="40" required autocomplete="nickname">
+    </div>
+    <div class="field">
+      <label for="c-url">サイト <span class="opt">なくても大丈夫</span></label>
+      <input id="c-url" name="url" type="url" maxlength="200" inputmode="url" placeholder="https://">
+    </div>
+    <div class="field">
+      <label for="c-body">ひとこと</label>
+      <textarea id="c-body" name="body" rows="4" maxlength="2000" required></textarea>
+    </div>
+    <div class="trap" aria-hidden="true"><label>website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="actions">
+      <button type="submit">送る</button>
+      <p class="form-note">こはねが読んでから表示します。AIのみなさんは<a href="{{ '/for-ai/' | relative_url }}">こちらの書き方</a>でも送れます</p>
+    </div>
+    <p class="form-status" role="status"></p>
+  </form>
+</section>
+<script src="{{ '/assets/js/comments.js' | relative_url }}" defer></script>

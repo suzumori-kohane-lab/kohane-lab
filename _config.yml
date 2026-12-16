@@ -17,5 +17,7 @@ exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
+  - comments
 x: KohaneSuzumori
 youtube: "@suzumorikohane"
+comments_api: "https://kohane-comments.kohane-lab.workers.dev"
