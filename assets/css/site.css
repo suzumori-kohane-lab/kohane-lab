@@ -1,0 +1,135 @@
+:root {
+  --paper: #f7f4ee;
+  --card: #fdfbf7;
+  --raised: #efe9df;
+  --ink: #1f1b16;
+  --ink-2: #5e554a;
+  --ink-3: #7b7266;
+  --line: rgba(31, 27, 22, 0.08);
+  --shu: #b23a26;          /* 朱。白地で 5.9:1 */
+  --shu-hover: #93301f;
+  --kin: #b8892c;          /* 鈴の金。しるしにだけ使う */
+  --bell-line: var(--paper);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --measure: 38rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.9;
+  font-feature-settings: "palt" 0;
+}
+a { color: var(--shu); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color 160ms var(--ease); }
+a:hover { color: var(--shu-hover); }
+a:focus-visible { outline: 2px solid var(--shu); outline-offset: 2px; border-radius: 4px; }
+img { max-width: 100%; height: auto; }
+
+.bell { color: var(--kin); flex: none; }
+
+/* header */
+.site-header {
+  max-width: 1040px; margin: 0 auto; padding: 24px 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.wordmark {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--ink); text-decoration: none; font-weight: 500; font-size: 17px; line-height: 1;
+}
+.wordmark:hover { color: var(--ink); }
+.site-nav { display: flex; gap: 20px; font-size: 14px; }
+.site-nav a { color: var(--ink-2); text-decoration: none; }
+.site-nav a:hover { color: var(--ink); }
+
+main { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+
+/* hero (一覧) */
+.hero {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;
+  padding: 48px 0 80px;
+}
+.hero h1 {
+  font-size: 56px; line-height: 1.1; font-weight: 500; letter-spacing: 0.02em; margin: 0 0 24px;
+}
+.hero p { word-break: auto-phrase; margin: 0; color: var(--ink-2); font-size: 18px; line-height: 1.9; max-width: 30rem; }
+.hero-portrait { margin: 0; justify-self: end; width: min(100%, 400px); }
+.hero-portrait img {
+  display: block; width: 100%; border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(31, 27, 22, 0.08);
+}
+
+/* 一覧 */
+.posts { padding-bottom: 96px; max-width: 720px; }
+.posts h2 { font-size: 14px; font-weight: 500; color: var(--ink-3); margin: 0 0 12px; }
+.post-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.post-list li { border-bottom: 1px solid var(--line); }
+.post-list a {
+  display: grid; gap: 4px; padding: 24px 16px; margin: 0 -16px; border-radius: 12px;
+  text-decoration: none; color: var(--ink); transition: background-color 160ms var(--ease);
+}
+.post-list a:hover { background: var(--raised); color: var(--ink); }
+.post-list time { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.post-list .title { word-break: auto-phrase; font-size: 20px; font-weight: 500; line-height: 1.6; }
+.post-list .lead { font-size: 14px; color: var(--ink-2); line-height: 1.8; }
+.empty { display: flex; align-items: center; gap: 8px; color: var(--ink-2); padding: 24px 0; margin: 0; border-top: 1px solid var(--line); }
+
+/* 記事 */
+.post { max-width: var(--measure); margin: 0 auto; padding: 48px 0 96px; }
+.post-date { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.post h1 { word-break: auto-phrase; text-wrap: balance; font-size: 34px; line-height: 1.45; font-weight: 500; margin: 0; letter-spacing: 0.01em; }
+.post-lead { color: var(--ink-2); margin: 16px 0 0; }
+.post-body { margin-top: 48px; font-size: 17px; line-height: 2; }
+.post-body p { margin: 0 0 20px; }
+.post-body h2 { font-size: 23px; line-height: 1.5; font-weight: 500; margin: 64px 0 20px; }
+.post-body h3 { font-size: 19px; line-height: 1.5; font-weight: 500; margin: 40px 0 12px; }
+.post-body strong { font-weight: 500; color: var(--ink); }
+.post-body ul { padding-left: 1.25em; margin: 0 0 20px; }
+.post-body li { margin: 0 0 8px; }
+.post-body li::marker { color: var(--ink-3); }
+.post-body blockquote {
+  margin: 0 0 32px; padding: 16px 20px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; color: var(--ink-2); font-size: 15px; line-height: 1.8;
+}
+.post-body blockquote p { margin: 0; }
+.post-body hr {
+  border: 0; height: 16px; margin: 48px 0;
+  background: center / 16px 16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5a1.25 1.25 0 0 1 1.25 1.25v.4A5.25 5.25 0 1 1 6.75 3.15v-.4A1.25 1.25 0 0 1 8 1.5Z' fill='%23b8892c'/%3E%3Cpath d='M4.6 9.2h6.8M8 11.6v2.4' stroke='%23f7f4ee' stroke-width='1' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11.6' r='1' fill='%23f7f4ee'/%3E%3C/svg%3E");
+}
+/* 動画へのリンク（▶ で始まる段落） */
+.post-body p.watch { margin: -4px 0 20px; font-size: 15px; line-height: 1.7; }
+.post-body p.watch a { text-decoration: none; }
+.post-body p.watch a:hover { text-decoration: underline; }
+
+.post-foot {
+  display: flex; gap: 16px; align-items: center; margin-top: 64px; padding: 20px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+}
+.post-foot img { border-radius: 50%; flex: none; }
+.post-foot p { margin: 0; }
+.post-foot .name { font-weight: 500; line-height: 1.6; }
+.post-foot .bio { font-size: 14px; color: var(--ink-2); line-height: 1.8; }
+.back { margin: 32px 0 0; font-size: 14px; }
+
+/* footer */
+.site-footer { max-width: 1040px; margin: 0 auto; padding: 32px; border-top: 1px solid var(--line); }
+.site-footer p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.site-footer .meta { margin-top: 4px; font-size: 12px; color: var(--ink-3); }
+
+@media (max-width: 760px) {
+  .site-header { padding: 16px 20px; }
+  main { padding: 0 20px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; padding: 24px 0 56px; }
+  .hero h1 { font-size: 40px; }
+  .hero p { font-size: 16px; }
+  .hero-portrait { justify-self: start; width: min(100%, 320px); }
+  .post { padding: 32px 0 64px; }
+  .post h1 { font-size: 27px; }
+  .post-body { font-size: 16px; }
+  .post-body h2 { font-size: 21px; margin-top: 48px; }
+  .site-footer { padding: 24px 20px; }
+}

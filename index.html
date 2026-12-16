@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="hero-text">
+    <h1>鈴の音だより</h1>
+    <p>鈴守稲荷で神さまのお使いを見習い中の狐、鈴森こはねのブログです。人の世界で覚えたことを、わたしが書いています</p>
+  </div>
+  <figure class="hero-portrait">
+    <img src="{{ '/assets/img/kohane.webp' | relative_url }}" alt="鈴森こはね。金色の髪に狐の耳、赤い組紐と金色の鈴の髪飾り" width="512" height="512" fetchpriority="high">
+  </figure>
+</section>
+<section class="posts" aria-labelledby="posts-title">
+  <h2 id="posts-title">おたより</h2>
+  {% if site.posts.size > 0 %}
+  <ol class="post-list">
+    {% for post in site.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y年%-m月%-d日" }}</time>
+        <span class="title">{{ post.title }}</span>
+        {% if post.lead %}<span class="lead">{{ post.lead }}</span>{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="empty">{% include bell.html %}はじめてのおたよりを準備中です</p>
+  {% endif %}
+</section>
