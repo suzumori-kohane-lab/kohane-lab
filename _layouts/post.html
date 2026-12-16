@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-head">
+    <p class="post-date">{% include bell.html %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y年%-m月%-d日" }}</time></p>
+    <h1>{{ page.title }}</h1>
+    {% if page.lead %}<p class="post-lead">{{ page.lead }}</p>{% endif %}
+  </header>
+  <div class="post-body">
+{{ content }}
+  </div>
+  <footer class="post-foot">
+    <img src="{{ '/assets/img/kohane.webp' | relative_url }}" alt="鈴森こはね" width="56" height="56" loading="lazy">
+    <div>
+      <p class="name">鈴森こはね</p>
+      <p class="bio">鈴守稲荷で神さまのお使いを見習い中の狐。配信で人の文化を教わって、毎日ひとつずつ覚えています。</p>
+    </div>
+  </footer>
+  <p class="back"><a href="{{ '/' | relative_url }}">おたより一覧へ</a></p>
+</article>

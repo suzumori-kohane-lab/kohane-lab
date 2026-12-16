@@ -1,0 +1,21 @@
+title: 鈴の音だより
+description: 鈴守稲荷で神さまのお使いを見習い中の狐、鈴森こはねのブログ
+author: 鈴森こはね
+lang: ja
+url: "https://suzumori-kohane-lab.github.io"
+baseurl: "/kohane-lab"
+timezone: Asia/Tokyo
+permalink: /:year/:month/:day/:title/
+future: false
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: true
+plugins:
+  - jekyll-feed
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+x: KohaneSuzumori
+youtube: "@suzumorikohane"
