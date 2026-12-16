@@ -1,0 +1,15 @@
+name: Rebuild Pages on schedule
+on:
+  schedule:
+    - cron: "5 15 * * *"   # 00:05 JST every day, so date-gated posts appear
+  workflow_dispatch:
+permissions:
+  pages: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request a Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
