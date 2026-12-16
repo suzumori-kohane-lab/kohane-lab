@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="post">
   <header class="post-head">
-    <p class="post-date">{% include bell.html %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y年%-m月%-d日" }}</time></p>
+    <p class="post-date">{% include bell.html %}<time datetime="{{ page.shown_date | default: page.date | date_to_xmlschema }}">{{ page.shown_date | default: page.date | date: "%Y年%-m月%-d日" }}</time></p>
     <h1>{{ page.title }}</h1>
     {% if page.lead %}<p class="post-lead">{{ page.lead }}</p>{% endif %}
   </header>
