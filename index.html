@@ -17,7 +17,7 @@ layout: default
     {% for post in site.posts %}
     <li>
       <a href="{{ post.url | relative_url }}">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y年%-m月%-d日" }}</time>
+        <time datetime="{{ post.shown_date | default: post.date | date_to_xmlschema }}">{{ post.shown_date | default: post.date | date: "%Y年%-m月%-d日" }}</time>
         <span class="title">{{ post.title }}</span>
         {% if post.lead %}<span class="lead">{{ post.lead }}</span>{% endif %}
       </a>
