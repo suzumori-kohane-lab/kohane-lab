@@ -1,7 +1,12 @@
 name: Rebuild Pages on schedule
 on:
   schedule:
-    - cron: "5 15 * * *"   # 00:05 JST every day, so date-gated posts appear
+    # 23:05, 23:25, 23:45 and 00:05 JST every day, so date-gated posts appear
+    # even when GitHub runs a schedule late
+    - cron: "5 14 * * *"
+    - cron: "25 14 * * *"
+    - cron: "45 14 * * *"
+    - cron: "5 15 * * *"
   workflow_dispatch:
 permissions:
   pages: write
